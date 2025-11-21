@@ -19,6 +19,7 @@ export default function Farm() {
   const [typeFilter, setTypeFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [query, setQuery] = useState("");
+  const [invertFilter, setInvertFilter] = useState(false);
 
   // Error de envío desde el formulario (red / servidor)
   const [submitError, setSubmitError] = useState(null);
@@ -62,7 +63,18 @@ export default function Farm() {
   const filteredAnimals = useMemo(() => {
     const q = query.trim().toLowerCase();
     return animals.filter((a) => {
-      const byType = typeFilter === "all" || a.type === typeFilter;
+      let byType = true;
+
+      if (typeFilter !== "all") {
+        if (!invertFilter) {
+          // Filtro normal
+          byType = a.type === typeFilter;
+        } else {
+          // Filtro invertido
+          byType = a.type !== typeFilter;
+        }
+      }
+
       const byStatus = statusFilter === "all" || a.status === statusFilter;
       const byQuery =
         q.length === 0 ||
@@ -129,6 +141,16 @@ export default function Farm() {
                     </option>
                   ))}
                 </select>
+                {/* Filtro invertido */}
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={invertFilter}
+                    onChange={() => setInvertFilter(!invertFilter)}
+                  />
+                  Invert type filter
+                </label>
+
 
                 {/* Status filter */}
                 <label className="sr-only" htmlFor="status-filter">

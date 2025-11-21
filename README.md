@@ -1,16 +1,7 @@
-# React + Vite
+# Actividad 2 – Filtro Invertido 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+En esta actividad se añadió un nuevo filtro llamado filtro invertido por tipo, antes solo habia el filtro normal por tipo que solo mostraba animales del tipo seleccionado, ahora con el filtro invertido, el usuario puede ver todos los animales excepto el tipo que elija.
 
-Currently, two official plugins are available:
+Para implementarlo, se agregó un nuevo estado que controla si el filtro invertido está activado también se añadió un control en la interfaz (un checkbox) que permite activar o desactivar esta función y a su vez se ajustó la lógica que decide qué animales se muestra en pantalla.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+El resultado es que la lista de animales puede filtrarse de dos maneras, de forma normal o invertida, ofreciendo más opciones sin modificar el funcionamiento original del proyecto.
